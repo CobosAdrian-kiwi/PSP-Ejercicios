@@ -1,0 +1,43 @@
+Ejercicio 1. Modificación del puerto
+Modifica el servidor para que escuche en el puerto 6000.
+1. Ejecuta el servidor.
+2. Intenta conectar utilizando el cliente original, configurado en el puerto 5000.
+3. Observa qué sucede.
+4. Modifica el cliente para que utilice el puerto 6000.
+5. Comprueba que ahora puede conectarse.
+Pregunta: ¿por qué no podía conectarse inicialmente?
+
+Porque el socket no es compatible (uno tiene 5000 y otro 6000)
+
+*************************************************************
+Ejercicio 2. Información de la conexión
+Partiendo de los programas anteriores, modifica el servidor para que, cuando un cliente se conecte, muestre:
+- Dirección IP del cliente.
+- Puerto remoto del cliente.
+- Puerto local del servidor.
+Investiga y utiliza los métodos:
+
+getInetAddress(), getPort() y getLocalPort().
+
+Ejemplo orientativo de salida:
+Esperando cliente...
+Cliente conectado
+IP cliente: /127.0.0.1
+Puerto cliente: 53421
+Puerto servidor: 6000
+
+
+El puerto del cliente será asignado normalmente por el sistema operativo y puede variar en cada ejecución.
+
+*************************************************************
+Ejercicio 3. Conexión entre dos ordenadores
+Si los equipos del aula pueden comunicarse entre sí:
+1. Ejecuta el servidor en un ordenador.
+2. Averigua su dirección IP local mediante ipconfig o ip addr.
+3. Modifica el cliente de otro ordenador para conectarse a esa IP en lugar de localhost.
+4. Comprueba si la conexión se establece.
+Pregunta: ¿qué diferencia existe entre utilizar localhost y la IP de otro ordenador?
+
+Si la red del centro o el cortafuegos impiden las conexiones, se puede realizar el ejercicio utilizando dos procesos en el mismo equipo.
+
+Ninguna diferencia, simplemete IPs distintas

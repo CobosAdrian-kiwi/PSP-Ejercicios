@@ -1,0 +1,68 @@
+Ejercicio 0. Soludo personalizado
+Realiza el ejercicio de saludo personalizado visto en clase
+
+****************************************************************************************
+Ejercicio 1. Saludo personalizado
+
+Modifica el programa anterior para que:
+1. El cliente solicite al usuario su nombre y su edad mediante Scanner.
+2. El cliente envíe ambos datos al servidor.
+3. El servidor reciba los datos y genere una respuesta personalizada.
+4. El cliente muestre la respuesta recibida.
+Ejemplo:
+CLIENTE
+Introduce tu nombre: Pedro
+Introduce tu edad: 21
+Respuesta: Hola Pedro, tienes 21 años.
+
+****************************************************************************************
+Ejercicio 2. Calculadora remota
+
+Desarrolla una aplicación cliente-servidor que permita realizar una suma.
+
+Cliente:
+- Solicita dos números enteros al usuario.
+- Envía ambos números al servidor.
+- Recibe el resultado de la operación.
+- Muestra el resultado por pantalla.
+
+Servidor:
+- Espera la conexión de un cliente.
+- Recibe los dos números.
+- Calcula su suma.
+- Devuelve el resultado al cliente.
+
+Ejemplo:
+CLIENTE
+Primer número: 15
+Segundo número: 8
+Resultado recibido: 23
+
+Ampliación opcional: permitir que el cliente indique la operación (SUMA, RESTA o MULT).
+
+****************************************************************************************
+Ejercicio 3. Servidor de mensajes
+
+Desarrolla una aplicación cliente-servidor que permita intercambiar varios mensajes sin cerrar la conexión después de cada uno.
+
+Cliente:
+- Solicita al usuario un mensaje de texto.
+- Envía el mensaje al servidor.
+- Recibe y muestra la respuesta.
+- Repite el proceso hasta que el usuario escriba FIN.
+
+Servidor:
+- Recibe los mensajes del cliente.
+- Devuelve cada mensaje convertido a mayúsculas.
+- Si recibe FIN, responde con Conexión finalizada y termina la comunicación.
+
+Ejemplo:
+CLIENTE
+Introduce mensaje: hola
+Servidor: HOLA
+
+Introduce mensaje: buenos dias
+Servidor: BUENOS DIAS
+
+Introduce mensaje: fin
+Servidor: Conexión finalizada
