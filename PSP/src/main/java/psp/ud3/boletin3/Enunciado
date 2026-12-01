@@ -1,0 +1,118 @@
+Ejercicio 1. Servidor de comandos multicliente
+
+Modifica el servidor de comandos desarrollado en la sesión anterior para que sea capaz de atender simultáneamente a varios clientes.
+
+El servidor deberá permanecer activo y aceptar nuevas conexiones, independientemente de que existan otros clientes conectados.
+
+Cada cliente será atendido mediante un hilo independiente.
+
+Protocolo de comunicación
+Comando				Respuesta
+HOLA				Devuelve un saludo.
+SUMA n1 n2			Devuelve la suma de dos números enteros.
+MAYUS texto			Devuelve el texto convertido a mayúsculas.
+FIN					Finaliza exclusivamente la conexión del cliente que lo solicita.
+Comando desconocido	ERROR: Comando no reconocido
+
+Se deberá mantener el tratamiento de errores implementado en la sesión anterior.
+Requisitos técnicos
+1. Crear una clase ServidorMultihilo que acepte conexiones continuamente.
+2. Crear una clase ManejadorCliente que implemente Runnable.
+3. Crear e iniciar un hilo independiente por cada cliente conectado.
+4. Trasladar la lógica de procesamiento de comandos al manejador.
+5. Mostrar en la consola del servidor el nombre del hilo que procesa cada petición.
+6. Cerrar únicamente la conexión correspondiente cuando un cliente envíe FIN.
+7. Reutilizar el cliente desarrollado en la sesión anterior.
+
+
+Ejemplo de ejecución
+Cliente 1:
+Introduce comando: SUMA 10 5
+Servidor: 15
+
+Introduce comando: FIN
+Servidor: Conexión finalizada
+
+
+Cliente 2:
+Introduce comando: MAYUS hola mundo
+Servidor: HOLA MUNDO
+
+Introduce comando: SUMA 8 9
+Servidor: 17
+
+
+Servidor:
+Cliente-1 conectado
+Cliente-2 conectado
+Cliente-1: SUMA 10 5
+Cliente-2: MAYUS hola mundo
+Cliente-1: FIN
+Cliente-1 desconectado
+Cliente-2: SUMA 8 9
+
+
+Pruebas obligatorias
+- Dos clientes pueden enviar peticiones sin esperar a que el otro se desconecte.
+- Un cliente puede enviar un comando incorrecto sin afectar al resto.
+- Cuando un cliente envía FIN, los demás pueden seguir comunicándose.
+- El servidor sigue aceptando nuevos clientes.
+
+
+*****************************************************************************************
+
+Ejercicio 2. Servidor de estadísticas compartidas
+Desarrolla una aplicación cliente-servidor TCP que permita atender simultáneamente a varios clientes y mantener un registro del número de peticiones procesadas.
+
+El servidor deberá almacenar dos tipos de información:
+- Número de peticiones realizadas por cada cliente.
+- Número total de peticiones realizadas por todos los clientes.
+
+El contador total será compartido por todos los hilos, mientras que el contador individual pertenecerá exclusivamente al manejador de cada cliente.
+
+Protocolo de comunicación
+Comando				Funcionalidad
+MENSAJE texto		Devuelve el texto en mayúsculas e incrementa ambos contadores.
+MIS_PETICIONES		Devuelve el número de peticiones realizadas por ese cliente.
+TOTAL				Devuelve el número total de peticiones realizadas por todos los clientes.
+FIN					Finaliza la conexión del cliente.
+Cualquier otro comando	Devuelve un mensaje de error.
+
+Para evitar ambigüedades, solo las peticiones válidas del comando MENSAJE incrementarán los contadores. Las consultas de estadísticas, los comandos incorrectos y FIN no se contabilizarán.
+
+Ejemplo de ejecución
+Supongamos que los clientes realizan las siguientes operaciones en el orden indicado:
+Cliente		Petición		Respuesta					Total compartido
+Cliente 	1				MENSAJE hola	HOLA		1
+Cliente 	2				MENSAJE java	JAVA		2
+Cliente 	1				MENSAJE dam	DAM				3
+Cliente 	1				MIS_PETICIONES				2	3
+Cliente 	2				MIS_PETICIONES				1	3
+Cliente 	2				TOTAL						3	3
+Cliente 	1				FIN	Conexión finalizada		3
+Cliente 	2				MENSAJE sockets	SOCKETS		4
+Cliente 	2				TOTAL						4	4
+
+Requisitos técnicos
+1. Utilizar Socket y ServerSocket.
+2. Utilizar Runnable y Thread para atender a varios clientes.
+3. Crear un único objeto compartido Contador.
+4. Utilizar synchronized para proteger el contador compartido.
+5. Mantener un contador individual independiente para cada cliente.
+6. Gestionar los comandos incorrectos.
+7. Permitir que los clientes se desconecten de forma independiente.
+
+Preguntas de razonamiento (contestar una vez terminado el ejercicio)
+- ¿Por qué el contador total debe ser un objeto compartido?
+- ¿Qué ocurriría si cada manejador creara su propio objeto Contador?
+- ¿Por qué el contador individual no necesita utilizar synchronized en este diseño?
+- ¿Qué ocurriría si elimináramos la sincronización del contador compartido?
+- ¿Se pierde la información del contador total cuando un cliente se desconecta?
+
+Ampliación opcional
+Añade dos nuevos comandos:
+Comando		Funcionalidad
+CONECTADOS	Devuelve el número de clientes conectados actualmente.
+HISTORICO	Devuelve el número total de conexiones aceptadas desde que se inició el servidor.
+
+Para ello, deberán gestionar dos nuevos contadores compartidos y actualizar correctamente el número de clientes conectados cuando se produzca una desconexión, incluso si esta es inesperada.

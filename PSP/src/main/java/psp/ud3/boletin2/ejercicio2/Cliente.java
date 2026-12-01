@@ -20,14 +20,14 @@ public class Cliente {
 
             System.out.println("Introduce el primer numero: ");
             int num1 = sc.nextInt();
-            sc.nextLine(); // <-- ESTO es lo que limpia el "Enter"
+            sc.nextLine();
 
             System.out.println("Introduce la operacion a ejecutar (+,-,*,/)");
             String op = sc.nextLine();
 
             System.out.println("Introduce el segundo numero: ");
             int num2 = sc.nextInt();
-            sc.nextLine(); // <-- Conviene ponerlo también aquí por si lees más texto después
+            sc.nextLine();
 
             salida.println(num1);
             salida.println(op);
