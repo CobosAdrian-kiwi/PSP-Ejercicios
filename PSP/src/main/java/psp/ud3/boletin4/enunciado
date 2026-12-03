@@ -1,0 +1,117 @@
+Ejercicio 1. Servidor de mensajes en mayúsculas
+Desarrolla una aplicación cliente-servidor que permita enviar mensajes mediante UDP.
+
+Cliente:
+- Solicita un mensaje al usuario mediante Scanner.
+- Convierte el mensaje en un array de bytes.
+- Envía el datagrama al servidor.
+- Recibe la respuesta.
+- Muestra la respuesta por pantalla.
+
+Servidor:
+- Escucha datagramas en el puerto 5000.
+- Recibe el mensaje del cliente.
+- Convierte el mensaje a mayúsculas.
+- Envía el resultado al cliente que realizó la petición.
+
+Ejemplo de ejecución
+Introduce mensaje: hola mundo
+Servidor: HOLA MUNDO
+
+***Ampliación***
+Modifica el servidor para que permanezca activo indefinidamente y pueda recibir datagramas de diferentes clientes.
+
+Para ello, deberá utilizar un bucle que repita las operaciones de recepción, procesamiento y envío de la respuesta.
+
+Comprueba su funcionamiento ejecutando varias instancias del cliente.
+
+******************************************************************************************
+Ejercicio 2. Calculadora remota UDP
+Desarrolla una aplicación cliente-servidor UDP que permita realizar operaciones matemáticas de forma remota.
+
+Cliente:
+- Solicita al usuario una operación matemática.
+- Solicita dos números enteros.
+- Construye un mensaje siguiendo el protocolo establecido.
+- Envía la petición mediante un datagrama.
+- Recibe y muestra el resultado.
+
+Servidor:
+- Escucha datagramas en el puerto 5000.
+- Recibe la petición.
+- Identifica la operación y sus parámetros.
+- Realiza el cálculo.
+- Envía el resultado al cliente.
+- Continúa esperando nuevas peticiones.
+
+Protocolo de comunicación
+Petición			Respuesta
+SUMA 10 5			15
+RESTA 10 5			5
+MULT 10 5			50
+DIV 10 5			2
+Operación desconocida	ERROR: Operación no válida
+División entre cero	ERROR: División entre cero
+
+La división se realizará entre números enteros.
+
+Toda la petición deberá enviarse en un único datagrama.
+
+Ejemplo de ejecución
+Introduce operación: SUMA
+Primer número: 15
+Segundo número: 8
+
+Resultado recibido: 23
+
+
+*Pistas*
+Para construir el mensaje en el cliente:
+String mensaje = operacion + " " + numero1 + " " + numero2;
+
+Para interpretar el mensaje en el servidor:
+String[] partes = mensaje.split("\\s+");
+
+String operacion = partes[0];
+
+int numero1 = Integer.parseInt(partes[1]);
+int numero2 = Integer.parseInt(partes[2]);
+
+***Ampliación***
+El servidor deberá gestionar también las siguientes peticiones incorrectas:
+Petición		Respuesta esperada
+SUMA 5			ERROR: Número de parámetros incorrecto
+SUMA hola 8		ERROR: Los parámetros deben ser números
+DIV 8 0			ERROR: División entre cero
+
+El servidor deberá continuar funcionando después de recibir una petición incorrecta.
+
+*******************************************************************************************************
+
+Ejercicio 3. Servidor de información
+Desarrolla un servidor UDP que permita consultar diferentes datos mediante comandos.
+
+Comando				Respuesta
+HORA				Hora actual del servidor.
+FECHA				Fecha actual del servidor.
+LONGITUD texto		Número de caracteres del texto.
+INVERTIR texto		Texto escrito en orden inverso.
+
+El servidor permanecerá activo y podrá recibir peticiones de diferentes clientes.
+
+*******************************************************************************************************
+Ejercicio 4. Control del tiempo de espera
+Modifica el cliente UDP de cualquiera de los ejercicios anteriores para que espere un máximo de 3 segundos antes de recibir una respuesta.
+
+Si transcurre ese tiempo sin recibir ningún datagrama, deberá mostrar:
+ERROR: El servidor no responde.
+
+Para ello, deberán utilizar:	socket.setSoTimeout(3000);
+
+Y gestionar la excepción:	SocketTimeoutException
+
+Realiza las siguientes pruebas:
+- Ejecuta el servidor y comprueba que el cliente recibe la respuesta.
+- Detén el servidor y ejecuta nuevamente el cliente.
+- Comprueba que el cliente no se queda esperando indefinidamente.
+Este ejercicio permite experimentar con una de las limitaciones de UDP y aprender a controlar las esperas bloqueantes.
